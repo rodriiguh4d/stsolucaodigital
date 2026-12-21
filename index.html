@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="ST Soluções Tecnológicas — tecnologia simples pra comércio pequeno de Sergipe vender melhor e se organizar. Sites, Instagram, controle de vendas e automação.">
+<link rel="icon" href="data:,">
+<title>ST Soluções Tecnológicas — Tecnologia simples pro seu comércio</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060d1a; --bg2:#0a1628; --panel:#0c1a30; --panel2:#10233f;
+  --line:rgba(148,184,230,.14); --line2:rgba(148,184,230,.26);
+  --ink:#eef4fb; --mut:#a7bcd4; --dim:#7d94b0;
+  --teal:#14b8a6; --teal-l:#5eead4; --peach:#fb923c; --peach-l:#fdba74;
+  --amber:#fbbf24; --red:#f87171; --blue-l:#93c5fd;
+  --wa:#1faa55; --wa-d:#178a44;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(20,184,166,.35)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Nunito",system-ui,sans-serif;font-weight:900;line-height:1.16;letter-spacing:-.01em;text-wrap:balance}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ---------- páginas ---------- */
+.page{display:none}
+.page.active{display:block;animation:pageIn .38s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section{padding:64px 0}
+.page-head{position:relative;padding:64px 0 8px}
+.page-head::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(680px 380px at 82% -10%,rgba(23,54,93,.8),transparent 65%),
+             radial-gradient(520px 340px at 6% 0%,rgba(20,184,166,.09),transparent 60%);
+}
+.page-head .wrap{position:relative}
+.kicker{
+  display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal-l);
+  border:1px solid rgba(20,184,166,.35);background:rgba(20,184,166,.08);
+  padding:6px 13px;border-radius:999px;margin-bottom:18px;
+}
+.page-head h1{font-size:clamp(32px,4.6vw,48px);max-width:16em}
+.lead{color:var(--mut);font-size:17.5px;margin-top:14px;max-width:36em}
+h2{font-size:clamp(26px,3.4vw,36px);max-width:20em}
+
+/* ---------- topo / navegação ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,13,26,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;min-height:48px}
+.mark{
+  width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#17365d,var(--teal));
+  font-family:"Nunito",sans-serif;font-weight:900;font-size:15px;color:#fff;
+}
+.logo b{display:block;font-family:"Nunito",sans-serif;font-weight:900;font-size:17px;line-height:1.15}
+.logo small{display:block;font-size:12px;color:var(--dim);font-weight:600}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a{
+  padding:10px 13px;font-size:15px;font-weight:600;color:var(--mut);
+  border-radius:999px;min-height:44px;display:flex;align-items:center;white-space:nowrap;
+}
+nav.main a:hover{color:var(--ink);background:rgba(148,184,230,.08)}
+nav.main a[aria-current="page"]{color:var(--teal-l);background:rgba(20,184,166,.13)}
+.burger{
+  display:none;width:48px;height:48px;border-radius:14px;flex:none;cursor:pointer;
+  background:transparent;border:1px solid var(--line2);color:var(--ink);
+  align-items:center;justify-content:center;
+}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 0 16px}
+.mobile-nav.open{display:block}
+.mobile-nav a.mn{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 6px;font-family:"Nunito",sans-serif;font-weight:800;font-size:17px;color:var(--mut);
+  border-bottom:1px solid var(--line);min-height:52px;
+}
+.mobile-nav a.mn[aria-current="page"]{color:var(--teal-l)}
+.mobile-nav a.mn svg{color:var(--dim);flex:none}
+.mobile-nav .btn{width:100%;margin-top:16px}
+
+/* ---------- botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:"Nunito",sans-serif;font-weight:900;font-size:16px;
+  padding:14px 26px;border-radius:999px;min-height:52px;border:2px solid transparent;
+  transition:background .18s,transform .15s,border-color .18s;white-space:nowrap;cursor:pointer;
+}
+.btn svg{flex:none}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 26px -10px rgba(31,170,85,.55)}
+.btn-wa:hover{background:var(--wa-d);transform:translateY(-1px)}
+.btn-ghost{background:rgba(12,26,48,.5);color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-l)}
+.btn-sm{min-height:46px;padding:10px 19px;font-size:15px}
+.micro{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--dim);font-weight:600}
+.micro span{display:inline-flex;align-items:center;gap:7px}
+.micro svg{color:var(--teal);flex:none}
+
+/* ---------- hero (início) ---------- */
+.hero{position:relative;padding:68px 0 60px}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 420px at 78% -6%,rgba(23,54,93,.8),transparent 65%),
+             radial-gradient(560px 380px at 8% 12%,rgba(20,184,166,.1),transparent 60%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--mut);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(12,26,48,.6);
+}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+.hero h1{font-size:clamp(36px,4.8vw,54px);margin:22px 0 16px}
+.hero h1 .hl{color:var(--teal-l)}
+.hero .sub{font-size:18px;color:var(--mut);max-width:29em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* ---------- tela do Controle de Vendas ---------- */
+.app{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line2);border-radius:20px;overflow:hidden;
+  box-shadow:0 32px 80px -28px rgba(0,0,0,.8);
+}
+.app-top{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:#22385a;flex:none}
+.app-top .t{margin-left:8px;font-size:13.5px;font-weight:600}
+.tag-ex{
+  margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--peach-l);
+  border:1px solid rgba(251,146,60,.45);background:rgba(251,146,60,.1);
+  padding:3px 10px;border-radius:999px;white-space:nowrap;
+}
+.tabs{display:flex;gap:6px;padding:14px 16px 0}
+.tab{
+  font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer;
+  background:transparent;border:1px solid transparent;border-radius:10px;
+  padding:9px 15px;min-height:42px;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:rgba(20,184,166,.13);color:var(--teal-l);border-color:rgba(20,184,166,.32)}
+.app-body{padding:18px 16px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:rgba(6,13,26,.55);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.kpi .k{font-size:11.5px;color:var(--dim);letter-spacing:.05em;font-weight:600}
+.kpi .v{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;color:var(--dim);font-weight:500}
+.kpi .d{font-size:12.5px;margin-top:3px;color:var(--teal-l)}
+.kpi .d.warn{color:var(--amber)}
+.rows{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 15px;background:rgba(6,13,26,.35);font-size:14px}
+.row+.row{border-top:1px solid var(--line)}
+.row .who{font-weight:600}
+.row .what{display:block;font-size:12.5px;color:var(--dim)}
+.row .amt{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.st{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st.ok{background:rgba(20,184,166,.15);color:var(--teal-l)}
+.st.late{background:rgba(248,113,113,.14);color:#fca5a5}
+.st.wait{background:rgba(251,191,36,.13);color:#fcd34d}
+.pixbox{display:flex;gap:16px;align-items:center;margin-top:12px;background:rgba(6,13,26,.55);border:1px solid var(--line);border-radius:14px;padding:15px}
+.qr{width:76px;height:76px;flex:none;background:#eef4fb;border-radius:10px;padding:7px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.qr i{background:#0a1628;border-radius:1px}
+.qr i.o{background:transparent}
+.pixbox .pt{font-size:13px;color:var(--dim)}
+.pixbox .pv{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.pixbox .ps{font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+
+/* ---------- faixa de confiança ---------- */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,22,40,.5)}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding-top:18px;padding-bottom:18px;font-size:14.5px;color:var(--mut)}
+.trust b{color:var(--ink);font-weight:600}
+.trust .sep{color:var(--teal)}
+
+/* ---------- cards ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 24px;
+}
+.icon-badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px}
+.icon-badge svg{width:26px;height:26px}
+.ib-peach{background:rgba(251,146,60,.14);color:var(--peach-l)}
+.ib-teal{background:rgba(20,184,166,.14);color:var(--teal-l)}
+.ib-blue{background:rgba(59,130,246,.16);color:var(--blue-l)}
+.card h3{font-size:19px;margin-bottom:7px}
+.card p{color:var(--mut);font-size:15px}
+.after-line{margin-top:28px;font-family:"Nunito",sans-serif;font-weight:800;font-size:17px}
+.after-line a{color:var(--teal-l);border-bottom:2px solid rgba(20,184,166,.4);padding:4px 0;display:inline-block}
+.after-line a:hover{border-color:var(--teal-l)}
+
+/* ---------- conversa de WhatsApp ---------- */
+.chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.chat-zone{position:relative;max-width:430px;margin:14px auto;width:100%}
+.chat{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line2);border-radius:28px;padding:20px 18px 14px;
+  box-shadow:0 28px 64px -26px rgba(0,0,0,.8);
+}
+.chat-head{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.avatar{
+  width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),#17365d);
+  color:#fff;font-family:"Nunito",sans-serif;font-weight:900;font-size:18px;
+}
+.chat-head b{display:block;font-family:"Nunito",sans-serif;font-weight:800;line-height:1.2}
+.chat-head small{color:var(--dim);font-weight:600;font-size:13px}
+.bubble{
+  max-width:85%;padding:11px 15px;border-radius:18px;font-size:15px;margin-bottom:10px;width:fit-content;
+}
+.js .bubble{transform:translateY(10px)}
+.js .bubble.show{transform:none;transition:transform .4s ease}
+.bubble.them{background:#16294a;color:var(--ink);border-bottom-left-radius:6px}
+.bubble.me{background:rgba(31,170,85,.2);color:#d9fbe8;margin-left:auto;border-bottom-right-radius:6px}
+.bubble small{display:block;text-align:right;font-size:11.5px;color:#8fd6ab;font-weight:600;margin-top:3px}
+.chip-float{
+  position:absolute;display:flex;align-items:center;gap:7px;z-index:2;
+  background:var(--panel2);border:1px solid var(--line2);border-radius:999px;
+  padding:8px 14px;font-family:"Nunito",sans-serif;font-weight:800;font-size:13.5px;
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.7);
+}
+.chip-float svg{width:16px;height:16px;color:var(--teal-l);flex:none}
+.chip-a{top:-16px;right:8px;transform:rotate(2deg)}
+.chip-b{bottom:-16px;left:4px;transform:rotate(-2deg)}
+.check-list{list-style:none;margin-top:24px;display:grid;gap:13px;font-size:15.5px}
+.check-list li{display:flex;gap:12px;align-items:flex-start}
+.check-list .tick{
+  width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;margin-top:1px;
+  background:rgba(20,184,166,.15);color:var(--teal-l);
+}
+.check-list b{font-weight:600}
+.check-list span{color:var(--mut)}
+
+/* ---------- portas pras outras páginas ---------- */
+.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.gate{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;
+  display:flex;flex-direction:column;gap:6px;min-height:44px;
+  transition:border-color .2s,transform .2s;
+}
+.gate:hover{border-color:rgba(20,184,166,.5);transform:translateY(-3px)}
+.gate .icon-badge{width:46px;height:46px;border-radius:14px;margin-bottom:10px}
+.gate .icon-badge svg{width:23px;height:23px}
+.gate h3{font-size:18px}
+.gate p{color:var(--mut);font-size:14.5px;flex:1}
+.gate .go{color:var(--teal-l);font-family:"Nunito",sans-serif;font-weight:800;font-size:14.5px;margin-top:12px;display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- chamada final ---------- */
+.final{padding:8px 0 84px}
+.final-box{
+  position:relative;overflow:hidden;text-align:center;
+  border:1px solid rgba(20,184,166,.32);border-radius:28px;padding:60px 28px;
+  background:radial-gradient(640px 340px at 50% -30%,rgba(20,184,166,.17),transparent 65%),
+             linear-gradient(180deg,#0d1f3a,#0a1628);
+}
+.final-box h2{margin:0 auto;max-width:17em}
+.final-box p{color:var(--mut);margin:14px auto 0;max-width:31em;font-size:16.5px}
+.final-box .btn{margin-top:30px;padding:16px 32px;font-size:17px}
+.final-box .micro{justify-content:center;margin-top:22px}
+
+/* ---------- portfólio ---------- */
+.spot-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.feat{list-style:none;margin:26px 0 24px;display:grid;gap:14px;font-size:15.5px}
+.feat li{display:flex;gap:12px;align-items:flex-start}
+.feat .tick{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;margin-top:1px;background:rgba(20,184,166,.15);color:var(--teal-l)}
+.feat b{font-weight:600}
+.feat span{color:var(--mut)}
+.platforms{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.platforms span{
+  border:1.5px solid var(--line2);border-radius:999px;padding:7px 15px;
+  font-family:"Nunito",sans-serif;font-weight:800;font-size:13.5px;background:rgba(12,26,48,.5);
+}
+.phone-zone{position:relative;max-width:350px;margin:10px auto;width:100%}
+.phone{background:#0d1f3a;border:1px solid var(--line2);border-radius:40px;padding:12px;box-shadow:0 32px 72px -28px rgba(0,0,0,.85)}
+.phone-screen{background:var(--bg2);border-radius:30px;overflow:hidden}
+.phone-head{background:linear-gradient(140deg,#17365d,#0f2c33);padding:18px 18px 14px}
+.phone-head small{color:#9fc3e8;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px}
+.phone-head b{display:block;font-family:"Nunito",sans-serif;font-weight:900;font-size:20px}
+.phone-body{padding:16px}
+.saldo{
+  background:rgba(6,13,26,.55);border:1px solid var(--line);border-radius:18px;
+  padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.saldo canvas{width:64px;height:64px;flex:none;border-radius:9px;background:#fff}
+.saldo small{color:var(--dim);font-weight:600;display:block;font-size:13px}
+.saldo b{font-size:21px;font-variant-numeric:tabular-nums}
+.saldo .pix-tag{font-size:12.5px;font-weight:700;color:var(--teal-l)}
+.prow{background:rgba(6,13,26,.4);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;transition:background .3s,border-color .3s}
+.prow-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prow b{font-weight:600}
+.prow .valor{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prow .meta{font-size:13px;color:var(--dim);margin-top:2px}
+.prow .meta .hoje{color:var(--peach-l);font-weight:700}
+.prow.pago{background:rgba(31,170,85,.1);border-color:rgba(31,170,85,.4)}
+.prow.pago .meta{color:#8fd6ab}
+.pay-btn{
+  margin-top:11px;width:100%;min-height:46px;border:0;border-radius:13px;cursor:pointer;
+  background:var(--teal);color:#04231e;font-family:"Nunito",sans-serif;font-weight:900;font-size:15px;
+  transition:background .15s;
+}
+.pay-btn:hover{background:#2dd4bf}
+.pay-btn[disabled]{background:rgba(31,170,85,.25);color:#8fd6ab;cursor:default}
+.selo-exemplo{
+  position:absolute;top:16px;right:-4px;transform:rotate(6deg);z-index:2;
+  background:var(--peach);color:#431407;font-family:"Nunito",sans-serif;font-weight:900;
+  font-size:12.5px;letter-spacing:.06em;padding:6px 14px;border-radius:999px;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.7);
+}
+.phone-hint{text-align:center;color:var(--dim);font-size:14px;margin-top:18px}
+.phone-hint button{
+  background:none;border:0;color:var(--teal-l);font:inherit;font-weight:700;cursor:pointer;
+  padding:8px 6px;min-height:40px;text-decoration:underline;text-underline-offset:3px;
+}
+
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.work:hover{border-color:var(--line2);transform:translateY(-3px)}
+.mock{
+  position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:linear-gradient(160deg,#10233f,#0a1628);height:168px;margin-bottom:18px;padding:16px;
+}
+.mock .bar-dots{display:flex;gap:5px;margin-bottom:14px}
+.mock .bar-dots i{width:8px;height:8px;border-radius:50%;background:#2a4470}
+.mock .ln{height:9px;border-radius:5px;background:rgba(148,184,230,.28);margin-bottom:9px}
+.mock .ln.big{height:15px;background:rgba(238,244,251,.75);border-radius:6px}
+.mock .ln.teal{background:rgba(20,184,166,.65)}
+.mock .mock-btn{
+  display:inline-flex;align-items:center;gap:6px;margin-top:6px;
+  background:var(--wa);color:#fff;font-family:"Nunito",sans-serif;font-weight:800;font-size:12px;
+  padding:7px 14px;border-radius:999px;
+}
+.mock .menu-item{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px dashed rgba(148,184,230,.2)}
+.mock .menu-item b{font-weight:600}
+.mock .menu-item span{color:var(--teal-l);font-weight:700;font-variant-numeric:tabular-nums}
+.mock .post{
+  height:100%;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;
+  background:linear-gradient(150deg,#17365d 30%,#0f766e);
+}
+.mock .post .ln{background:rgba(255,255,255,.55)}
+.mock .post .ln.big{background:#fff}
+.mock table{width:100%;border-collapse:collapse;font-size:12.5px}
+.mock td{padding:7px 4px;border-bottom:1px solid rgba(148,184,230,.14);color:var(--mut)}
+.mock td:last-child{text-align:right}
+.mock .bars{display:flex;align-items:flex-end;gap:10px;height:104px;padding-top:8px}
+.mock .bars i{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--teal),rgba(20,184,166,.35))}
+.mock .bars i.dim-b{background:linear-gradient(180deg,#2a4470,rgba(42,68,112,.4))}
+.mock .ex-tag{
+  position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;letter-spacing:.05em;
+  color:var(--peach-l);border:1px solid rgba(251,146,60,.45);background:rgba(6,13,26,.75);
+  padding:2px 8px;border-radius:999px;
+}
+.work .kind{
+  align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 11px;border-radius:999px;margin-bottom:12px;
+}
+.kind.modelo{color:var(--blue-l);background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.35)}
+.kind.casa{color:var(--teal-l);background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.38)}
+.work h3{font-size:18px;margin-bottom:6px}
+.work p{color:var(--mut);font-size:14.5px;flex:1}
+.work .want{
+  margin-top:16px;display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  color:var(--teal-l);font-family:"Nunito",sans-serif;font-weight:800;font-size:15px;
+  padding:9px 2px;min-height:44px;
+}
+.work .want:hover{gap:11px}
+.work .want svg{transition:inherit}
+.depo{
+  border:2px dashed rgba(251,191,36,.4);background:rgba(251,191,36,.04);
+  border-radius:var(--r);padding:30px 28px;margin-top:16px;
+  display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+}
+.depo .icon-badge{margin:0;background:rgba(251,191,36,.13);color:var(--amber)}
+.depo h3{font-size:19px;margin-bottom:5px}
+.depo p{color:var(--mut);font-size:15px;max-width:38em}
+
+/* ---------- pacotes ---------- */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.pack{
+  background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px 26px;
+  display:flex;flex-direction:column;position:relative;transition:border-color .2s,transform .2s;
+}
+.pack:hover{border-color:var(--line2);transform:translateY(-3px)}
+.pack.hot{border-color:rgba(20,184,166,.5);background:linear-gradient(180deg,rgba(20,184,166,.08),var(--panel) 55%)}
+.pack .flag{
+  position:absolute;top:-14px;left:26px;background:var(--peach);color:#431407;
+  font-family:"Nunito",sans-serif;font-weight:900;font-size:12.5px;letter-spacing:.03em;
+  padding:5px 14px;border-radius:999px;
+}
+.pack h3{font-size:21px;margin-bottom:7px}
+.pack .for{color:var(--mut);font-size:15px}
+.pack ul{list-style:none;display:grid;gap:12px;margin:20px 0 28px;font-size:15px}
+.pack li{display:flex;gap:10px;align-items:flex-start}
+.pack li svg{color:var(--teal-l);flex:none;margin-top:4px}
+.pack .btn{margin-top:auto;width:100%}
+.faq{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.faq .card h3{font-size:17.5px}
+.faq .card p{font-size:14.5px}
+
+/* ---------- como funciona ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.step-num{
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;
+  font-family:"Nunito",sans-serif;font-weight:900;font-size:20px;
+}
+.sn-1{background:rgba(251,146,60,.16);color:var(--peach-l)}
+.sn-2{background:rgba(20,184,166,.16);color:var(--teal-l)}
+.sn-3{background:rgba(59,130,246,.18);color:var(--blue-l)}
+.combinado{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.combinado .card{padding:30px 28px}
+.combinado .check-list{margin-top:0}
+
+/* ---------- sobre ---------- */
+.sobre-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:40px;align-items:stretch}
+.quem{display:flex;gap:20px;align-items:flex-start}
+.quem .avatar{width:68px;height:68px;font-size:26px}
+.quem p{color:var(--mut);font-size:15.5px;margin-bottom:11px}
+.quem p b{color:var(--ink);font-weight:600}
+.mini-list{list-style:none;margin-top:16px;display:grid;gap:10px;font-weight:600;font-size:14.5px}
+.mini-list li{display:flex;gap:10px;align-items:center}
+.mini-list svg{color:var(--teal-l);flex:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.fact .fk{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-l);margin-bottom:9px}
+.fact p{color:var(--mut);font-size:14.5px}
+.fact p b{color:var(--ink);font-weight:600}
+.insta-card{
+  margin-top:16px;border:1px solid var(--line);border-radius:var(--r);padding:28px;
+  background:linear-gradient(140deg,rgba(23,54,93,.55),rgba(15,118,110,.35));
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.insta-card .txt{flex:1;min-width:230px}
+.insta-card h3{font-size:20px;margin-bottom:6px}
+.insta-card p{color:var(--mut);font-size:15px}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--line);background:rgba(10,22,40,.45);padding:44px 0 34px}
+.foot-grid{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between}
+.foot-brand{max-width:300px}
+.foot-brand p{color:var(--dim);font-size:14px;margin-top:12px}
+.foot-col h4{font-family:"Nunito",sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.foot-col a{display:block;color:var(--mut);font-weight:600;font-size:15px;padding:7px 0;min-height:36px}
+.foot-col a:hover{color:var(--teal-l)}
+.foot-col a[aria-current="page"]{color:var(--teal-l)}
+.foot-base{
+  margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+  font-size:13.5px;color:var(--dim);
+}
+
+/* ---------- WhatsApp flutuante (celular) ---------- */
+.float-wa{
+  display:none;position:fixed;right:16px;z-index:60;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  align-items:center;gap:9px;background:var(--wa);color:#fff;
+  font-family:"Nunito",sans-serif;font-weight:900;font-size:15.5px;
+  padding:15px 22px;border-radius:999px;min-height:54px;
+  box-shadow:0 16px 34px -10px rgba(31,170,85,.6);
+}
+@media (max-width:920px){
+  .float-wa{display:inline-flex}
+  body{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+/* ---------- reveal ---------- */
+.js .rv{transform:translateY(14px)}
+.js .rv.in{transform:none;transition:transform .55s ease}
+@media (prefers-reduced-motion:reduce){
+  .page.active{animation:none}
+  .js .rv,.js .bubble{opacity:1;transform:none;transition:none}
+  .btn,.gate,.work,.pack,.float-wa{transition:none}
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1020px){
+  .gates{grid-template-columns:1fr 1fr}
+  nav.main a{padding:10px 10px;font-size:14.5px}
+}
+@media (max-width:920px){
+  nav.main,.bar .btn-head{display:none}
+  .burger{display:inline-flex}
+  .hero{padding:48px 0 48px}
+  .hero-grid,.chat-grid,.spot-grid,.combinado,.sobre-grid{grid-template-columns:1fr;gap:40px}
+  .grid3,.packs,.steps,.faq,.works{grid-template-columns:1fr}
+  .pack.hot{order:-1}
+  section{padding:52px 0}
+  .page-head{padding:48px 0 4px}
+  .app{max-width:560px}
+  .quem{flex-direction:column}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .gates{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .logo small{display:none}
+  .cta-row .btn{flex:1}
+  .final-box{padding:46px 20px}
+  .kpi .v{font-size:20px}
+  .row{padding:11px 12px}
+  .chip-a{right:0}.chip-b{left:0}
+  .depo{padding:24px 20px}
+  .float-wa{width:58px;height:58px;padding:0;justify-content:center;border-radius:50%}
+  .float-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#/" data-nav="inicio" aria-label="ST Soluções Tecnológicas — página inicial">
+      <span class="mark" aria-hidden="true">ST</span>
+      <span><b>ST Soluções</b><small>Lagarto • Sergipe</small></span>
+    </a>
+    <nav class="main" aria-label="Páginas do site">
+      <a href="#/" data-nav="inicio">Início</a>
+      <a href="#/portfolio" data-nav="portfolio">Portfólio</a>
+      <a href="#/pacotes" data-nav="pacotes">Pacotes</a>
+      <a href="#/como-funciona" data-nav="como-funciona">Como funciona</a>
+      <a href="#/sobre" data-nav="sobre">Sobre</a>
+    </nav>
+    <a class="btn btn-wa btn-sm btn-head" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vim%20pelo%20site%20da%20ST%20e%20quero%20conversar%20sobre%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      WhatsApp
+    </a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu de páginas">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="wrap">
+      <a class="mn" href="#/" data-nav="inicio">Início <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mn" href="#/portfolio" data-nav="portfolio">Portfólio <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mn" href="#/pacotes" data-nav="pacotes">Pacotes <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mn" href="#/como-funciona" data-nav="como-funciona">Como funciona <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="mn" href="#/sobre" data-nav="sobre">Sobre a ST <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vim%20pelo%20site%20da%20ST%20e%20quero%20conversar%20sobre%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= INÍCIO ================= -->
+<div class="page" data-page="inicio">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i> MEI • emite nota fiscal</span>
+        <h1>Tecnologia simples pro seu comércio <span class="hl">vender melhor</span>.</h1>
+        <p class="sub">Site, Instagram, controle de vendas e automação pra pequenos negócios de Sergipe. Sem complicação e sem papo de vendedor.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vim%20pelo%20site%20da%20ST%20e%20quero%20conversar%20sobre%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Chamar no WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#/pacotes">Ver os pacotes</a>
+        </div>
+        <div class="micro">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Você testa antes de fechar</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem compromisso na conversa</span>
+        </div>
+      </div>
+
+      <div class="app" aria-label="Tela do Controle de Vendas, produto da ST, com valores de exemplo">
+        <div class="app-top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="t">Controle de Vendas</span>
+          <span class="tag-ex">valores de exemplo</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Telas do aplicativo">
+          <button class="tab" role="tab" id="tab-resumo" aria-selected="true" aria-controls="p-resumo" data-panel="p-resumo">Resumo do mês</button>
+          <button class="tab" role="tab" id="tab-receber" aria-selected="false" aria-controls="p-receber" data-panel="p-receber" tabindex="-1">A receber</button>
+        </div>
+
+        <div class="app-body" id="p-resumo" role="tabpanel" aria-labelledby="tab-resumo">
+          <div class="kpis">
+            <div class="kpi">
+              <div class="k">VENDIDO NO MÊS</div>
+              <div class="v">R$ 4.820<small>,00</small></div>
+              <div class="d">38 vendas lançadas</div>
+            </div>
+            <div class="kpi">
+              <div class="k">FALTA RECEBER</div>
+              <div class="v">R$ 640<small>,00</small></div>
+              <div class="d warn">3 clientes em aberto</div>
+            </div>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <div><span class="who">Maria S.</span><span class="what">Kit festa · hoje, 09:41</span></div>
+              <span class="st ok">Pago</span>
+              <span class="amt">R$ 180,00</span>
+            </div>
+            <div class="row">
+              <div><span class="who">João P.</span><span class="what">Encomenda · ontem</span></div>
+              <span class="st wait">Parcial</span>
+              <span class="amt">R$ 250,00</span>
+            </div>
+            <div class="row">
+              <div><span class="who">Ana L.</span><span class="what">Pedido nº 37 · seg.</span></div>
+              <span class="st ok">Pago</span>
+              <span class="amt">R$ 96,50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-body" id="p-receber" role="tabpanel" aria-labelledby="tab-receber" hidden>
+          <div class="rows" style="margin-top:0">
+            <div class="row">
+              <div><span class="who">Carlos M.</span><span class="what">Venceu há 4 dias</span></div>
+              <span class="st late">Vencido</span>
+              <span class="amt">R$ 320,00</span>
+            </div>
+            <div class="row">
+              <div><span class="who">João P.</span><span class="what">Falta metade · vence sex.</span></div>
+              <span class="st wait">Parcial</span>
+              <span class="amt">R$ 125,00</span>
+            </div>
+            <div class="row">
+              <div><span class="who">Fernanda R.</span><span class="what">Vence dia 28</span></div>
+              <span class="st wait">Em aberto</span>
+              <span class="amt">R$ 195,00</span>
+            </div>
+          </div>
+          <div class="pixbox">
+            <div class="qr" aria-hidden="true" id="qr"></div>
+            <div>
+              <div class="pt">QR Pix do saldo que falta</div>
+              <div class="pv">R$ 125,00</div>
+              <div class="ps">O cliente escaneia e paga o valor exato.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="wrap">
+      <span><b>Lagarto/SE</b></span><span class="sep">•</span>
+      <span>Atende <b>Sergipe todo</b></span><span class="sep">•</span>
+      <span><b>Empresa formalizada</b>, com CNPJ</span>
+    </div>
+  </div>
+
+  <section aria-labelledby="dores-titulo">
+    <div class="wrap">
+      <span class="kicker">Sendo bem sincero</span>
+      <h2 id="dores-titulo">Isso acontece com você?</h2>
+      <p class="lead">Se alguma dessas cenas é a sua cara, você está no lugar certo.</p>
+
+      <div class="grid3">
+        <article class="card rv">
+          <div class="icon-badge ib-peach">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+          </div>
+          <h3>Cliente chama e some</h3>
+          <p>Pergunta o preço no direct, você demora a responder — e ele já comprou do outro.</p>
+        </article>
+        <article class="card rv">
+          <div class="icon-badge ib-teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h5"/></svg>
+          </div>
+          <h3>Fiado virando bagunça</h3>
+          <p>Vendeu, anotou no caderno… e depois ninguém lembra quem já pagou e quem deve.</p>
+        </article>
+        <article class="card rv">
+          <div class="icon-badge ib-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <h3>Quer postar, mas trava</h3>
+          <p>Você sabe que precisa aparecer. Só não sabe o que postar nem por onde começar.</p>
+        </article>
+      </div>
+
+      <p class="after-line">Balançou a cabeça em algum? <a href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Me%20identifiquei%20com%20o%20site%20da%20ST.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Então a gente precisa conversar →</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="conversa-titulo" style="padding-top:8px">
+    <div class="wrap chat-grid">
+      <div class="rv">
+        <span class="kicker">Atendimento de gente</span>
+        <h2 id="conversa-titulo">Você fala comigo. Não com robô.</h2>
+        <p class="lead">Quem responde é o Rodrigo, daqui de Lagarto. Me conta o que está pegando no seu comércio que eu te digo, sem enrolação, se consigo ajudar.</p>
+        <ul class="check-list">
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Resposta assim que possível</b> <span>— chama a qualquer hora, respondo quando der.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Sem compromisso</b> <span>— a conversa não te obriga a fechar nada.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Empresa formalizada</b> <span>— MEI, CNPJ na bio do Instagram e nota fiscal.</span></p></li>
+        </ul>
+      </div>
+
+      <div class="chat-zone rv" aria-label="Exemplo de conversa com a ST Soluções">
+        <span class="chip-float chip-a">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          MEI • emite nota fiscal
+        </span>
+        <div class="chat" id="chat">
+          <div class="chat-head">
+            <span class="avatar" aria-hidden="true">R</span>
+            <span>
+              <b>Rodrigo • ST Soluções</b>
+              <small>responde assim que pode</small>
+            </span>
+          </div>
+          <div class="bubble them">Oi! Vi seu Instagram. Você faz cardápio digital?</div>
+          <div class="bubble me">Faço sim! Me conta: é pra lanchonete, loja…?<small>✓✓</small></div>
+          <div class="bubble them">É uma lanchonete aqui em Lagarto mesmo.</div>
+          <div class="bubble me">Perfeito. Monto um cardápio bonito, com botão direto pro seu WhatsApp. Quer ver um exemplo?<small>✓✓</small></div>
+        </div>
+        <span class="chip-float chip-b">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Atendimento de gente de verdade
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="explore-titulo" style="padding-top:8px">
+    <div class="wrap">
+      <span class="kicker">Conheça a ST</span>
+      <h2 id="explore-titulo">Dá uma volta, sem pressa</h2>
+      <div class="gates">
+        <a class="gate rv" href="#/portfolio">
+          <span class="icon-badge ib-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
+          <h3>Portfólio</h3>
+          <p>Modelos e o Controle de Vendas, pra ver o padrão antes de fechar.</p>
+          <span class="go">Ver o portfólio <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="gate rv" href="#/pacotes">
+          <span class="icon-badge ib-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+          <h3>Pacotes</h3>
+          <p>Três jeitos de ajudar, conforme o momento do seu negócio.</p>
+          <span class="go">Ver os pacotes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="gate rv" href="#/como-funciona">
+          <span class="icon-badge ib-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          <h3>Como funciona</h3>
+          <p>Conversa, teste e ajuste depois de 1 mês. Sem pressão.</p>
+          <span class="go">Entender o processo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="gate rv" href="#/sobre">
+          <span class="icon-badge ib-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <h3>Sobre a ST</h3>
+          <p>Quem é o Rodrigo e como a empresa nasceu em Lagarto.</p>
+          <span class="go">Conhecer a ST <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap rv">
+      <div class="final-box">
+        <h2>Sua empresa no digital, a qualquer hora que precisar.</h2>
+        <p>Me chama no WhatsApp e me conta o que está pegando no seu comércio. Respondo assim que puder — sou gente, não robô.</p>
+        <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Quero%20colocar%20minha%20empresa%20no%20digital.%20Podemos%20conversar%3F" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Conversar no WhatsApp
+        </a>
+        <div class="micro">
+          <span>MEI • emite nota fiscal</span>
+          <span>Lagarto/SE • atende Sergipe todo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PORTFÓLIO ================= -->
+<div class="page" data-page="portfolio">
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="kicker">Portfólio</span>
+      <h1>Modelos e trabalhos da própria ST</h1>
+      <p class="lead">Pra você ver o padrão antes de fechar qualquer coisa. Nada aqui finge ser trabalho de cliente — quando os primeiros entrarem, eles aparecem aqui com nome e tudo.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="controle-titulo">
+    <div class="wrap spot-grid">
+      <div class="rv">
+        <span class="kicker">Produto da casa</span>
+        <h2 id="controle-titulo">Controle de Vendas, sem caderno</h2>
+        <p class="lead">Vendeu fiado? Fica tudo anotado no celular ou no computador. Sem esquecer de ninguém — e sem cobrar quem já pagou.</p>
+        <ul class="feat">
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Quem deve e quanto falta,</b> <span>numa lista simples de entender.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Quando vence,</b> <span>pra você cobrar na hora certa.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>QR Code Pix do saldo,</b> <span>o cliente paga o valor exato que falta.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Marcar como pago,</b> <span>com data e hora registradas.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Comprovante guardado</b> <span>junto da venda, sem caçar no celular.</span></p></li>
+        </ul>
+        <div class="platforms" aria-label="Onde funciona">
+          <span>Android</span>
+          <span>Computador</span>
+          <span>Personalizado pro seu negócio</span>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Quero%20ver%20o%20Controle%20de%20Vendas%20funcionando." target="_blank" rel="noopener">Quero ver funcionando</a>
+      </div>
+
+      <div class="phone-zone rv">
+        <span class="selo-exemplo">EXEMPLO</span>
+        <div class="phone" aria-label="Tela de exemplo do Controle de Vendas, com a lista de quem deve e o QR Code Pix do saldo">
+          <div class="phone-screen">
+            <div class="phone-head">
+              <small>Controle de Vendas</small>
+              <b>A receber</b>
+            </div>
+            <div class="phone-body">
+              <div class="saldo">
+                <canvas id="qr-canvas" width="128" height="128" aria-hidden="true"></canvas>
+                <div>
+                  <small>Total a receber</small>
+                  <b id="saldo-valor">R$ 450,00</b><br>
+                  <span class="pix-tag">QR Pix do saldo</span>
+                </div>
+              </div>
+
+              <div class="prow" id="row-maria">
+                <div class="prow-top"><b>Maria S.</b><span class="valor">R$ 180,00</span></div>
+                <p class="meta" id="meta-maria">Vence <span class="hoje">hoje</span> • falta tudo</p>
+                <button class="pay-btn" id="pay-btn" type="button">Marcar como pago</button>
+              </div>
+
+              <div class="prow">
+                <div class="prow-top"><b>João P.</b><span class="valor">R$ 270,00</span></div>
+                <p class="meta">Vence amanhã • falta tudo</p>
+              </div>
+
+              <div class="prow pago">
+                <div class="prow-top"><b>Carlos M.</b><span class="valor">R$ 95,00</span></div>
+                <p class="meta">✓ Pago ontem, às 16:42</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="phone-hint">Toca em “Marcar como pago” pra ver como fica.<br>Valores só de exemplo. <button type="button" id="pay-reset" hidden>Ver de novo</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="modelos-titulo" style="padding-top:8px">
+    <div class="wrap">
+      <span class="kicker">Modelos</span>
+      <h2 id="modelos-titulo">Pra imaginar o seu</h2>
+      <p class="lead">Cada modelo pode virar a cara do seu negócio, com suas cores, seus produtos e seu WhatsApp.</p>
+
+      <div class="works">
+        <article class="work rv">
+          <div class="mock" aria-hidden="true">
+            <div class="bar-dots"><i></i><i></i><i></i></div>
+            <div class="ln big" style="width:78%"></div>
+            <div class="ln big" style="width:55%"></div>
+            <div class="ln" style="width:88%"></div>
+            <div class="ln" style="width:70%"></div>
+            <span class="mock-btn">Chamar no WhatsApp</span>
+          </div>
+          <span class="kind modelo">Modelo</span>
+          <h3>Site pra comércio local</h3>
+          <p>Página rápida e bonita, com botão de WhatsApp em tudo. Quem entra, chama.</p>
+          <a class="want" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20o%20modelo%20de%20site%20no%20portf%C3%B3lio%20e%20quero%20um%20assim%20pro%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">Quero algo assim <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="work rv">
+          <div class="mock" aria-hidden="true">
+            <span class="ex-tag">exemplo</span>
+            <div class="menu-item"><b>Lanche da casa</b><span>R$ 18,00</span></div>
+            <div class="menu-item"><b>Suco natural</b><span>R$ 9,00</span></div>
+            <div class="menu-item"><b>Sobremesa do dia</b><span>R$ 12,00</span></div>
+            <span class="mock-btn" style="margin-top:12px">Pedir no WhatsApp</span>
+          </div>
+          <span class="kind modelo">Modelo</span>
+          <h3>Cardápio digital</h3>
+          <p>Cardápio bonito no celular do cliente, com pedido direto no seu WhatsApp.</p>
+          <a class="want" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20o%20modelo%20de%20card%C3%A1pio%20digital%20no%20portf%C3%B3lio%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero algo assim <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="work rv">
+          <div class="mock" aria-hidden="true" style="padding:12px">
+            <div class="post">
+              <div class="ln big" style="width:72%"></div>
+              <div class="ln" style="width:50%"></div>
+              <div class="ln" style="width:34%;margin-bottom:0"></div>
+            </div>
+          </div>
+          <span class="kind modelo">Modelo</span>
+          <h3>Artes pro Instagram</h3>
+          <p>Posts, stories e flyers com a cara do seu negócio, prontos pra publicar.</p>
+          <a class="want" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20o%20modelo%20de%20artes%20pro%20Instagram%20no%20portf%C3%B3lio%20e%20quero%20algo%20assim." target="_blank" rel="noopener">Quero algo assim <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="work rv">
+          <div class="mock" aria-hidden="true">
+            <table>
+              <tr><td>Encomenda · Maria S.</td><td><span class="st ok">Entregue</span></td></tr>
+              <tr><td>Encomenda · João P.</td><td><span class="st wait">Em produção</span></td></tr>
+              <tr><td>Encomenda · Ana L.</td><td><span class="st late">Atrasada</span></td></tr>
+              <tr><td>Encomenda · Carlos M.</td><td><span class="st ok">Pago</span></td></tr>
+            </table>
+          </div>
+          <span class="kind modelo">Modelo</span>
+          <h3>Planilha de encomendas</h3>
+          <p>Pedidos, prazos e pagamentos em ordem. Adeus, caderno perdido.</p>
+          <a class="want" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20o%20modelo%20de%20planilha%20de%20encomendas%20no%20portf%C3%B3lio%20e%20quero%20algo%20assim." target="_blank" rel="noopener">Quero algo assim <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="work rv">
+          <div class="mock" aria-hidden="true">
+            <div class="bars">
+              <i class="dim-b" style="height:38%"></i>
+              <i class="dim-b" style="height:52%"></i>
+              <i style="height:46%"></i>
+              <i style="height:68%"></i>
+              <i style="height:84%"></i>
+              <i style="height:100%"></i>
+            </div>
+          </div>
+          <span class="kind modelo">Modelo</span>
+          <h3>Painel do mês</h3>
+          <p>Quanto vendeu, quanto falta receber e como o mês está indo, num olhar só.</p>
+          <a class="want" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20o%20modelo%20de%20painel%20do%20m%C3%AAs%20no%20portf%C3%B3lio%20e%20quero%20algo%20assim." target="_blank" rel="noopener">Quero algo assim <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="work rv">
+          <div class="mock" aria-hidden="true">
+            <div class="bar-dots"><i></i><i></i><i></i></div>
+            <div class="ln teal" style="width:34%"></div>
+            <div class="ln big" style="width:82%"></div>
+            <div class="ln big" style="width:60%"></div>
+            <div class="ln" style="width:74%"></div>
+            <span class="mock-btn">WhatsApp</span>
+          </div>
+          <span class="kind casa">Trabalho da ST</span>
+          <h3>Este site aqui</h3>
+          <p>O site que você está vendo agora, feito pela ST. É esse o padrão.</p>
+          <a class="want" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Gostei%20do%20site%20da%20ST.%20Quero%20um%20assim%20pro%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">Quero um assim <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+
+      <article class="depo rv">
+        <span class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </span>
+        <div>
+          <h3>Este espaço é dos primeiros clientes</h3>
+          <p>Assim que os primeiros trabalhos rodarem, os depoimentos entram aqui. De verdade, com nome e tudo — nada inventado pra enfeitar página.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap rv">
+      <div class="final-box">
+        <h2>Gostou do padrão? O seu pode ser o próximo.</h2>
+        <p>Me chama no WhatsApp e me conta o que seu comércio precisa. Respondo assim que puder.</p>
+        <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20o%20portf%C3%B3lio%20da%20ST%20e%20quero%20conversar%20sobre%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Conversar no WhatsApp
+        </a>
+        <div class="micro">
+          <span>MEI • emite nota fiscal</span>
+          <span>Você testa antes de fechar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PACOTES ================= -->
+<div class="page" data-page="pacotes">
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="kicker">Pacotes</span>
+      <h1>Eu resolvo assim</h1>
+      <p class="lead">Três jeitos de ajudar, conforme o que seu negócio mais precisa agora. Sem preço de prateleira: o valor certinho a gente fecha na conversa, pro seu caso.</p>
+    </div>
+  </div>
+
+  <section aria-label="Os três pacotes" style="padding-top:44px">
+    <div class="wrap">
+      <div class="packs" style="margin-top:0">
+        <article class="pack rv">
+          <div class="icon-badge ib-peach">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          </div>
+          <h3>Pra vender melhor</h3>
+          <p class="for">Pra quem quer ser encontrado e fechar mais vendas.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Site ou catálogo com botão de WhatsApp</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Instagram arrumado, que passa confiança</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Anúncios pra chegar em quem compra</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Quero%20saber%20mais%20do%20pacote%20%22Pra%20vender%20melhor%22%20pro%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">Quero vender melhor</a>
+        </article>
+
+        <article class="pack hot rv">
+          <span class="flag">Comece por aqui</span>
+          <div class="icon-badge ib-teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Pra organizar o negócio</h3>
+          <p class="for">Pra sair do caderno e enxergar seu dinheiro de verdade.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Controle de Vendas no Android e no computador</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Planilha ou sistema do seu jeito</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Painel pra ver o mês num olhar só</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Quero%20saber%20mais%20do%20pacote%20%22Pra%20organizar%20o%20neg%C3%B3cio%22%20pro%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">Quero me organizar</a>
+        </article>
+
+        <article class="pack rv">
+          <div class="icon-badge ib-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Pra crescer com segurança</h3>
+          <p class="for">Pra quem já vende e quer crescer sem virar refém da bagunça.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Automação pra parar de fazer tudo na mão</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Artes, cardápios e catálogos profissionais</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ajustes conforme seu negócio cresce</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Quero%20saber%20mais%20do%20pacote%20%22Pra%20crescer%20com%20seguran%C3%A7a%22%20pro%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">Quero crescer</a>
+        </article>
+      </div>
+
+      <p class="after-line">Precisa de outra coisa? E outras necessidades tecnológicas — <a href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Tenho%20uma%20necessidade%20diferente%20aqui%20no%20meu%20com%C3%A9rcio.%20Podemos%20conversar%3F" target="_blank" rel="noopener">me chama e a gente vê juntos →</a></p>
+      <p style="color:var(--dim);margin-top:10px;font-size:15px">Sem surpresa depois: valor fechado na conversa, antes de qualquer compromisso.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-titulo" style="padding-top:8px">
+    <div class="wrap">
+      <span class="kicker">Antes de chamar</span>
+      <h2 id="faq-titulo">Perguntas de quem está chegando</h2>
+      <div class="faq">
+        <article class="card rv">
+          <h3>“Quanto custa?”</h3>
+          <p>Depende do que seu negócio precisa. Por isso a conversa vem primeiro: você me conta, eu monto a proposta pro seu caso, sem compromisso.</p>
+        </article>
+        <article class="card rv">
+          <h3>“Preciso entender de tecnologia?”</h3>
+          <p>Não. Eu monto, te ensino a usar e fico por perto nos ajustes. Se travar em algo, é só me chamar.</p>
+        </article>
+        <article class="card rv">
+          <h3>“E se eu não gostar?”</h3>
+          <p>Você testa antes de fechar. Se não fizer sentido pro seu comércio, a gente não continua. Simples assim.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap rv">
+      <div class="final-box">
+        <h2>Não sabe qual pacote é o seu?</h2>
+        <p>Me conta o que está pegando no seu comércio que eu te digo por onde começar. Sem compromisso.</p>
+        <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20os%20pacotes%20da%20ST%20e%20quero%20ajuda%20pra%20escolher%20o%20meu." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Conversar no WhatsApp
+        </a>
+        <div class="micro">
+          <span>MEI • emite nota fiscal</span>
+          <span>Lagarto/SE • atende Sergipe todo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<div class="page" data-page="como-funciona">
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="kicker">Confiança primeiro</span>
+      <h1>Sem compromisso, de verdade</h1>
+      <p class="lead">Nada de pagar no escuro. Primeiro você vê funcionando, depois decide.</p>
+    </div>
+  </div>
+
+  <section aria-label="Os três passos" style="padding-top:44px">
+    <div class="wrap">
+      <div class="steps" style="margin-top:0">
+        <article class="card rv">
+          <div class="step-num sn-1" aria-hidden="true">1</div>
+          <h3>A gente conversa</h3>
+          <p>Você me conta o problema. Sem compromisso e sem papo de vendedor.</p>
+        </article>
+        <article class="card rv">
+          <div class="step-num sn-2" aria-hidden="true">2</div>
+          <h3>Eu monto, você testa</h3>
+          <p>Você usa no seu dia a dia e vê se faz sentido pro seu comércio.</p>
+        </article>
+        <article class="card rv">
+          <div class="step-num sn-3" aria-hidden="true">3</div>
+          <h3>Gostou, a gente continua</h3>
+          <p>Depois de 1 mês, ajusto o que precisar pra ficar do seu jeito.</p>
+        </article>
+      </div>
+      <p class="after-line">Pressão pra fechar? Nenhuma. Quem decide é você.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="combinado-titulo" style="padding-top:8px">
+    <div class="wrap combinado">
+      <div class="rv">
+        <span class="kicker">Sem letra miúda</span>
+        <h2 id="combinado-titulo">O combinado, preto no branco</h2>
+        <p class="lead">É assim que eu trabalho com todo mundo. Primeiro confiança, depois o resto.</p>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="#/portfolio">Ver o portfólio</a>
+          <a class="btn btn-ghost" href="#/pacotes">Ver os pacotes</a>
+        </div>
+      </div>
+      <div class="card rv">
+        <ul class="check-list">
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Conversa sem compromisso</b> <span>— chamar não te obriga a nada.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Você testa antes de fechar</b> <span>— nada de pagar no escuro.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Pagamento depois de aprovar</b> <span>— primeiro você vê funcionando.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Ajuste depois de 1 mês</b> <span>— refinamos até ficar prático pra você.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Nota fiscal emitida</b> <span>— empresa formalizada, MEI com CNPJ.</span></p></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Atendimento direto comigo</b> <span>— sem robô, sem enrolação.</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap rv">
+      <div class="final-box">
+        <h2>Sua empresa no digital, a qualquer hora que precisar.</h2>
+        <p>É só mandar um oi. Me conta o que está pegando que eu respondo assim que puder.</p>
+        <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20como%20funciona%20na%20ST%20e%20quero%20come%C3%A7ar%20a%20conversa." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Começar a conversa
+        </a>
+        <div class="micro">
+          <span>Sem compromisso</span>
+          <span>Você testa antes de fechar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SOBRE ================= -->
+<div class="page" data-page="sobre">
+
+  <div class="page-head">
+    <div class="wrap">
+      <span class="kicker">Sobre a ST</span>
+      <h1>Prazer, eu sou o Rodrigo</h1>
+      <p class="lead">A ST Soluções Tecnológicas nasceu em Lagarto pra ajudar comércio pequeno de Sergipe a vender e se organizar no digital — sem complicação.</p>
+    </div>
+  </div>
+
+  <section aria-label="Quem é o Rodrigo e os fatos da ST" style="padding-top:44px">
+    <div class="wrap">
+      <div class="sobre-grid" style="margin-top:0">
+        <article class="card quem rv">
+          <span class="avatar" aria-hidden="true">R</span>
+          <div>
+            <p>Moro em <b>Lagarto/SE</b> e estou montando os <b>primeiros clientes da ST</b>.</p>
+            <p>Concilio a faculdade de Sistemas de Informação com trabalho — e levo cada cliente a sério, porque meu nome está em jogo.</p>
+            <p>Quem entra agora, entra com atenção de verdade. Nada de ser só mais um número.</p>
+            <ul class="mini-list">
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Lagarto, Sergipe</li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>Estudante de Sistemas de Informação</li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Empresa formalizada • emite nota fiscal</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="facts">
+          <div class="fact rv">
+            <p class="fk">Onde</p>
+            <p><b>Lagarto/SE.</b> Atendo Sergipe todo pelo WhatsApp.</p>
+          </div>
+          <div class="fact rv">
+            <p class="fk">Pra quem</p>
+            <p><b>Micro e pequenas empresas</b> e comércios locais.</p>
+          </div>
+          <div class="fact rv">
+            <p class="fk">Formalização</p>
+            <p><b>MEI</b>, com CNPJ na bio do Instagram. Emite nota fiscal.</p>
+          </div>
+          <div class="fact rv">
+            <p class="fk">Momento</p>
+            <p><b>Empresa nova</b>, montando os primeiros clientes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="insta-card rv">
+        <div class="txt">
+          <h3>Acompanhe a ST no Instagram</h3>
+          <p>Bastidores, dicas e os primeiros trabalhos em @stsolucaodigital.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.instagram.com/stsolucaodigital" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+          Ver o Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nova-titulo" style="padding-top:8px">
+    <div class="wrap">
+      <span class="kicker">Sendo bem sincero, de novo</span>
+      <h2 id="nova-titulo">Empresa nova. E daí?</h2>
+      <p class="lead" style="max-width:40em">Empresa nova quer dizer atenção de verdade: seu negócio não vira só mais um número numa lista. Meu nome está em jogo em cada entrega — e é assim que eu pretendo crescer, um cliente bem atendido de cada vez.</p>
+      <p class="after-line">Quer ser um dos primeiros? <a href="#/como-funciona">Vê como funciona, sem compromisso →</a></p>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap rv">
+      <div class="final-box">
+        <h2>Sua empresa no digital, a qualquer hora que precisar.</h2>
+        <p>Me chama no WhatsApp e me conta o que está pegando no seu comércio. Respondo assim que puder — sou gente, não robô.</p>
+        <a class="btn btn-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vi%20a%20p%C3%A1gina%20sobre%20a%20ST%20e%20quero%20conversar%20sobre%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Conversar no WhatsApp
+        </a>
+        <div class="micro">
+          <span>MEI • emite nota fiscal</span>
+          <span>Lagarto/SE • atende Sergipe todo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#/" data-nav="inicio" aria-label="ST Soluções Tecnológicas — página inicial">
+          <span class="mark" aria-hidden="true">ST</span>
+          <span><b>ST Soluções</b><small>Lagarto • Sergipe</small></span>
+        </a>
+        <p>Tecnologia simples pra comércio pequeno de Sergipe vender melhor e se organizar.</p>
+      </div>
+      <nav class="foot-col" aria-label="Páginas do site">
+        <h4>Páginas</h4>
+        <a href="#/" data-nav="inicio">Início</a>
+        <a href="#/portfolio" data-nav="portfolio">Portfólio</a>
+        <a href="#/pacotes" data-nav="pacotes">Pacotes</a>
+        <a href="#/como-funciona" data-nav="como-funciona">Como funciona</a>
+        <a href="#/sobre" data-nav="sobre">Sobre a ST</a>
+      </nav>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vim%20pelo%20site%20da%20ST%20e%20quero%20conversar%20sobre%20meu%20com%C3%A9rcio." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/stsolucaodigital" target="_blank" rel="noopener">@stsolucaodigital</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>ST Soluções Tecnológicas • Lagarto/SE</span>
+      <span>MEI • emite nota fiscal • atende Sergipe todo</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" id="float-wa" href="https://wa.me/5579999269446?text=Oi%2C%20Rodrigo!%20Vim%20pelo%20site%20da%20ST%20e%20quero%20conversar%20sobre%20meu%20com%C3%A9rcio." target="_blank" rel="noopener" aria-label="Chamar a ST Soluções no WhatsApp">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  <span class="float-label">WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- navegação entre páginas ---------- */
+  var TITLES = {
+    "inicio": "ST Soluções Tecnológicas — Tecnologia simples pro seu comércio",
+    "portfolio": "Portfólio — ST Soluções Tecnológicas",
+    "pacotes": "Pacotes — ST Soluções Tecnológicas",
+    "como-funciona": "Como funciona — ST Soluções Tecnológicas",
+    "sobre": "Sobre a ST — ST Soluções Tecnológicas"
+  };
+  var pages = document.querySelectorAll(".page");
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var burger = document.getElementById("burger");
+  var mobileNav = document.getElementById("mobile-nav");
+  var current = null;
+
+  function routeFromHash(){
+    var h = window.location.hash.replace(/^#\/?/, "").replace(/\/$/, "");
+    return TITLES.hasOwnProperty(h) ? h : "inicio";
+  }
+
+  function showPage(name, first){
+    if (name === current && !first) { closeMenu(); return; }
+    current = name;
+    pages.forEach(function(p){ p.classList.toggle("active", p.dataset.page === name); });
+    navLinks.forEach(function(a){
+      if (a.dataset.nav === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = TITLES[name];
+    closeMenu();
+    if (!first) window.scrollTo(0, 0);
+    onScroll();
+    if (name === "inicio") startChat();
+  }
+
+  function closeMenu(){
+    mobileNav.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Abrir menu de páginas");
+  }
+  burger.addEventListener("click", function(){
+    var open = mobileNav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Fechar menu de páginas" : "Abrir menu de páginas");
+  });
+
+  window.addEventListener("hashchange", function(){ showPage(routeFromHash(), false); });
+
+  /* ---------- WhatsApp flutuante (celular) ---------- */
+  var floatWa = document.getElementById("float-wa");
+  function onScroll(){ floatWa.classList.toggle("show", window.scrollY > 520); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- reveal suave ---------- */
+  var rvs = document.querySelectorAll(".rv");
+  if (reduced || !("IntersectionObserver" in window)) {
+    rvs.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    rvs.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- conversa do início: bolhas uma a uma ---------- */
+  var chatStarted = false;
+  function startChat(){
+    if (chatStarted) return;
+    var bubbles = document.querySelectorAll("#chat .bubble");
+    if (reduced || !("IntersectionObserver" in window)) {
+      bubbles.forEach(function(b){ b.classList.add("show"); });
+      chatStarted = true;
+      return;
+    }
+    var chat = document.getElementById("chat");
+    function playChat(){
+      if (chatStarted) return;
+      chatStarted = true;
+      bubbles.forEach(function(b, i){
+        setTimeout(function(){ b.classList.add("show"); }, 200 + i * 480);
+      });
+    }
+    var cio = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) { playChat(); cio.disconnect(); }
+    }, { threshold: 0.2 });
+    cio.observe(chat);
+    /* rede de segurança: a conversa nunca fica vazia */
+    setTimeout(playChat, 2200);
+  }
+
+  /* ---------- abas da tela do Controle de Vendas ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.dataset.panel).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ selectTab(tab, false); });
+    tab.addEventListener("keydown", function(ev){
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        var next = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(next, true);
+      }
+    });
+  });
+
+  /* ---------- QR decorativo da tela inicial (padrão fixo, não é código real) ---------- */
+  var qr = document.getElementById("qr");
+  if (qr) {
+    var pat = [1,1,1,0,1,1,1, 1,0,1,0,0,1,0, 1,1,1,0,1,0,1, 0,0,0,1,0,1,0, 1,0,1,0,1,1,0, 0,1,0,1,0,0,1, 1,1,1,0,1,0,1];
+    pat.forEach(function(v){
+      var i = document.createElement("i");
+      if (!v) i.className = "o";
+      qr.appendChild(i);
+    });
+  }
+
+  /* ---------- QR decorativo do celular no portfólio ---------- */
+  var canvas = document.getElementById("qr-canvas");
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d");
+    var n = 21, cell = canvas.width / n, seed = 42;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#17365d";
+    function finder(x, y){
+      ctx.fillStyle = "#17365d"; ctx.fillRect(x*cell, y*cell, 7*cell, 7*cell);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect((x+1)*cell, (y+1)*cell, 5*cell, 5*cell);
+      ctx.fillStyle = "#17365d"; ctx.fillRect((x+2)*cell, (y+2)*cell, 3*cell, 3*cell);
+    }
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        var inFinder = (x < 8 && y < 8) || (x > n-9 && y < 8) || (x < 8 && y > n-9);
+        if (!inFinder && rnd() > 0.52) ctx.fillRect(x*cell, y*cell, cell, cell);
+      }
+    }
+    finder(0, 0); finder(n-7, 0); finder(0, n-7);
+  }
+
+  /* ---------- demo: marcar como pago ---------- */
+  var payBtn = document.getElementById("pay-btn");
+  var payReset = document.getElementById("pay-reset");
+  var rowMaria = document.getElementById("row-maria");
+  var metaMaria = document.getElementById("meta-maria");
+  var saldoValor = document.getElementById("saldo-valor");
+  if (payBtn) {
+    payBtn.addEventListener("click", function(){
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, "0");
+      var mm = String(now.getMinutes()).padStart(2, "0");
+      rowMaria.classList.add("pago");
+      metaMaria.textContent = "✓ Pago hoje, às " + hh + ":" + mm;
+      saldoValor.textContent = "R$ 270,00";
+      payBtn.textContent = "✓ Pago";
+      payBtn.disabled = true;
+      payReset.hidden = false;
+    });
+    payReset.addEventListener("click", function(){
+      rowMaria.classList.remove("pago");
+      metaMaria.innerHTML = 'Vence <span class="hoje">hoje</span> • falta tudo';
+      saldoValor.textContent = "R$ 450,00";
+      payBtn.textContent = "Marcar como pago";
+      payBtn.disabled = false;
+      payReset.hidden = true;
+    });
+  }
+
+  /* ---------- página inicial conforme o endereço ---------- */
+  showPage(routeFromHash(), true);
+  onScroll();
+})();
+</script>
+</body>
+</html>
