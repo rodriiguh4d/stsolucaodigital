@@ -515,6 +515,11 @@ footer{border-top:1px solid var(--line);background:rgba(10,22,40,.45);padding:44
   .float-wa{width:58px;height:58px;padding:0;justify-content:center;border-radius:50%}
   .float-label{display:none}
 }
+.mock img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:999;background:rgba(3,8,18,.94);display:none;align-items:center;justify-content:center;padding:18px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.lightbox button{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,22,40,.85);color:#fff;font-size:24px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1467,6 +1472,15 @@ footer{border-top:1px solid var(--line);background:rgba(10,22,40,.45);padding:44
   showPage(routeFromHash(), true);
   onScroll();
 })();
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Imagem ampliada"><button type="button" id="lightbox-close" aria-label="Fechar">×</button><img id="lightbox-img" alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lightbox'),im=document.getElementById('lightbox-img');
+document.querySelectorAll('.mock img').forEach(function(el){el.addEventListener('click',function(){im.src=el.src;im.alt=el.alt;lb.classList.add('open');document.body.style.overflow='hidden';});});
+function close(){lb.classList.remove('open');im.src='';document.body.style.overflow='';}
+lb.addEventListener('click',function(e){if(e.target!==im)close();});
+document.getElementById('lightbox-close').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
 </script>
 </body>
 </html>
